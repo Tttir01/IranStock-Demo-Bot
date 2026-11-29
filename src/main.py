@@ -113,7 +113,7 @@ def _telegram_report(results, actions, snap, cfg, broker_status=None, broker_ord
     if not ranked:
         lines.append("• هیچ نماد دارای داده معتبر در این اجرا نبود.")
 
-    alerts = alerts or {"buy_queues": [], "sell_queues": [], "smart_money": []}
+    alerts = alerts or {"buy_queues": [], "sell_queues": [], "smart_money": [], "legal_money": []}
     lines.extend(["", "🚦 صف‌های بازار"])
     lines.append("🟢 صف خرید: " + ( "، ".join(f"{x['symbol']} ({x['volume']:,.0f})" for x in alerts["buy_queues"]) if alerts["buy_queues"] else "مورد تأییدشده‌ای یافت نشد"))
     lines.append("🔴 صف فروش: " + ( "، ".join(f"{x['symbol']} ({x['volume']:,.0f})" for x in alerts["sell_queues"]) if alerts["sell_queues"] else "مورد تأییدشده‌ای یافت نشد"))
@@ -123,6 +123,15 @@ def _telegram_report(results, actions, snap, cfg, broker_status=None, broker_ord
             lines.append(f"• {x['symbol']} | خالص خرید حقیقی: {x['net_buy_volume']:,.0f} | قدرت خرید: {x['buy_power_ratio']:.2f}x")
     else:
         lines.append("• سیگنال ورود پول هوشمند با داده‌های موجود تأیید نشد.")
+
+    lines.append("🏛️ ورود پول حقوقی (خالص خرید حقوقی):")
+    if alerts.get("legal_money"):
+        for x in sorted(alerts["legal_money"], key=lambda z: z["net_buy_volume"], reverse=True)[:10]:
+            ratio = x.get("buy_power_ratio")
+            ratio_text = f" | قدرت خرید سرانه: {ratio:.2f}x" if ratio is not None else ""
+            lines.append(f"• {x['symbol']} | خالص خرید حقوقی: {x['net_buy_volume']:,.0f}{ratio_text}")
+    else:
+        lines.append("• ورود خالص پول حقوقی با داده‌های موجود تأیید نشد.")
 
     lines.extend(["", "📌 جزئیات نمادهای منتخب"])
 
@@ -183,7 +192,7 @@ def main():
     except Exception as exc:
         print(f"MARKET WATCH UNAVAILABLE | {exc}")
         rows, gainers, volume = [], [], []
-        alerts = {"buy_queues": [], "sell_queues": [], "smart_money": []}
+        alerts = {"buy_queues": [], "sell_queues": [], "smart_money": [], "legal_money": []}
         symbols_to_scan = list(cfg.symbols)
 
     if cfg.max_symbols > 0:
