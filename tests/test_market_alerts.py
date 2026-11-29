@@ -53,6 +53,7 @@ def test_market_rows_detects_legal_money_inflow():
         "buy_CountN": 4, "sell_CountN": 2,
     }])
     assert rows[0]["legal_net_buy"] == 60000
+    assert rows[0]["legal_net_buy_value_toman"] == 12600000
     assert rows[0]["legal_money_inflow"] is True
     assert rows[0]["legal_buy_power_ratio"] == 2.0
 
@@ -67,9 +68,11 @@ def test_market_alerts_reports_legal_net_buy():
         "upper_limit": 1100, "lower_limit": 900, "change_pct": 0,
         "smart_money": False, "real_net_buy": 0, "real_buy_power_ratio": 0,
         "legal_money_inflow": True, "legal_net_buy": 60000,
+        "legal_net_buy_value_toman": 12600000,
         "legal_buy_power_ratio": 2.0,
     }
     alerts = market_alerts([row], FakeClient())
     assert alerts["legal_money"][0]["symbol"] == "فملی"
     assert alerts["legal_money"][0]["net_buy_volume"] == 60000
+    assert alerts["legal_money"][0]["net_buy_value_toman"] == 12600000
     assert alerts["legal_money"][0]["buy_power_ratio"] == 2.0
