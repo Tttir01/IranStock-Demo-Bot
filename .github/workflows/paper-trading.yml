@@ -36,11 +36,14 @@ jobs:
           TRADING_MODE: "DRY_RUN"
           PAPER_SYMBOLS: "فولاد,فملی,شستا,وبملت,خودرو,شپنا,شبندر,کگل,کچاد,ذوب"
           MAX_SCAN_SYMBOLS: "10"
+          MIN_SIGNAL_SCORE: "60"
         run: |
           set -euo pipefail
           test "$TRADING_MODE" = "DRY_RUN"
           test -n "$PAPER_SYMBOLS"
           test "$MAX_SCAN_SYMBOLS" -ge 1
+          test "$MIN_SIGNAL_SCORE" -ge 50
+          test "$MIN_SIGNAL_SCORE" -le 100
           echo "WORKFLOW_PREFLIGHT=OK"
           echo "TRADING_MODE=$TRADING_MODE"
           echo "MAX_SCAN_SYMBOLS=$MAX_SCAN_SYMBOLS"
@@ -58,6 +61,7 @@ jobs:
           TELEGRAM_ENABLED: "true"
           PAPER_SYMBOLS: "فولاد,فملی,شستا,وبملت,خودرو,شپنا,شبندر,کگل,کچاد,ذوب"
           MAX_SCAN_SYMBOLS: "10"
+          MIN_SIGNAL_SCORE: "60"
           BRS_API_KEY: ${{ secrets.BRS_API_KEY }}
           BRS_API_TIMEOUT: "10"
           TINDEX_API_KEY: ${{ secrets.TINDEX_API_KEY }}
