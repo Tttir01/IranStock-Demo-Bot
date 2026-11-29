@@ -5,7 +5,7 @@ from src.data.tsetmc_client import TsetmcClient
 from src.data.brsapi_client import BrsApiProvider
 from src.data.tindex_client import TindexProvider
 from src.analysis.scanner import scan_symbols
-from src.analysis.screener import market_rows, top_gainers, top_volume
+from src.analysis.screener import market_rows, top_gainers, top_volume, market_alerts
 from src.dashboard.generate import write_dashboard
 from src.trading.paper_account import PaperAccount
 from src.trading.risk_manager import position_size, exit_reason
@@ -81,7 +81,7 @@ def _agah_dry_run(results, actions, snap, cfg):
         )
     return broker.account_status(), orders
 
-def _telegram_report(results, actions, snap, cfg, broker_status=None, broker_orders=None):
+def _telegram_report(results, actions, snap, cfg, broker_status=None, broker_orders=None, alerts=None):
     usable = [x for x in results if x.get("price", 0) > 0]
     ranked = sorted(
         usable,
@@ -112,6 +112,17 @@ def _telegram_report(results, actions, snap, cfg, broker_status=None, broker_ord
 
     if not ranked:
         lines.append("• هیچ نماد دارای داده معتبر در این اجرا نبود.")
+
+    alerts = alerts or {"buy_queues": [], "sell_queues": [], "smart_money": []}
+    lines.extend(["", "🚦 صف‌های بازار"])
+    lines.append("🟢 صف خرید: " + ( "، ".join(f"{x['symbol']} ({x['volume']:,.0f})" for x in alerts["buy_queues"]) if alerts["buy_queues"] else "مورد تأییدشده‌ای یافت نشد"))
+    lines.append("🔴 صف فروش: " + ( "، ".join(f"{x['symbol']} ({x['volume']:,.0f})" for x in alerts["sell_queues"]) if alerts["sell_queues"] else "مورد تأییدشده‌ای یافت نشد"))
+    lines.append("💸 ورود پول هوشمند (معیار حقیقی):")
+    if alerts["smart_money"]:
+        for x in sorted(alerts["smart_money"], key=lambda z: z["net_buy_volume"], reverse=True)[:10]:
+            lines.append(f"• {x['symbol']} | خالص خرید حقیقی: {x['net_buy_volume']:,.0f} | قدرت خرید: {x['buy_power_ratio']:.2f}x")
+    else:
+        lines.append("• سیگنال ورود پول هوشمند با داده‌های موجود تأیید نشد.")
 
     lines.extend(["", "📌 جزئیات نمادهای منتخب"])
 
@@ -169,7 +180,7 @@ def main():
         volume = top_volume(rows)
     except Exception as exc:
         print(f"MARKET WATCH UNAVAILABLE | {exc}")
-        gainers, volume = [], []
+        gainers, volume = [], []\n        alerts = {"buy_queues": [], "sell_queues": [], "smart_money": []}
 
     payload = {
         "summary": {
@@ -181,7 +192,7 @@ def main():
         "actions": actions,
         "paper": snap,
         "top_gainers": gainers,
-        "top_volume": volume,
+        "top_volume": volume,\n        "market_alerts": alerts,
     }
     write_dashboard(payload)
 
@@ -192,7 +203,7 @@ def main():
     )
 
     if cfg.telegram_enabled:
-        send_message(_telegram_report(results, actions, snap, cfg, broker_status, broker_orders))
+        send_message(_telegram_report(results, actions, snap, cfg, broker_status, broker_orders, alerts))
 
 
 if __name__ == "__main__":
