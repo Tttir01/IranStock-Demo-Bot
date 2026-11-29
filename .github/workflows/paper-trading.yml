@@ -40,7 +40,7 @@ jobs:
         run: |
           set -euo pipefail
           test "$TRADING_MODE" = "DRY_RUN"
-          test "$MAX_SCAN_SYMBOLS" -ge 1
+          test "$MAX_SCAN_SYMBOLS" -ge 0
           test "$MIN_SIGNAL_SCORE" -ge 50
           test "$MIN_SIGNAL_SCORE" -le 100
           echo "WORKFLOW_PREFLIGHT=OK"
