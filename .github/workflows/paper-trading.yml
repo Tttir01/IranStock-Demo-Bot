@@ -34,19 +34,18 @@ jobs:
       - name: Preflight workflow configuration
         env:
           TRADING_MODE: "DRY_RUN"
-          PAPER_SYMBOLS: "فولاد,فملی,شستا,وبملت,خودرو,شپنا,شبندر,کگل,کچاد,ذوب"
-          MAX_SCAN_SYMBOLS: "10"
+          PAPER_SYMBOLS: ""
+          MAX_SCAN_SYMBOLS: "0"
           MIN_SIGNAL_SCORE: "60"
         run: |
           set -euo pipefail
           test "$TRADING_MODE" = "DRY_RUN"
-          test -n "$PAPER_SYMBOLS"
           test "$MAX_SCAN_SYMBOLS" -ge 1
           test "$MIN_SIGNAL_SCORE" -ge 50
           test "$MIN_SIGNAL_SCORE" -le 100
           echo "WORKFLOW_PREFLIGHT=OK"
           echo "TRADING_MODE=$TRADING_MODE"
-          echo "MAX_SCAN_SYMBOLS=$MAX_SCAN_SYMBOLS"
+          echo "MAX_SCAN_SYMBOLS=$MAX_SCAN_SYMBOLS (0 = all market-watch symbols)"
 
       - name: Install dependencies
         run: pip install -r requirements.txt
