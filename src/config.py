@@ -12,7 +12,7 @@ class Config:
     initial_cash: float = float(os.getenv("PAPER_INITIAL_CASH", "100000000"))
     symbol: str = os.getenv("PAPER_SYMBOL", "فولاد")
     symbols: tuple = _symbols()
-    max_symbols: int = int(os.getenv("MAX_SCAN_SYMBOLS", "10"))
+    max_symbols: int = int(os.getenv("MAX_SCAN_SYMBOLS", "0"))
     max_position_pct: float = float(os.getenv("MAX_POSITION_PCT", "0.20"))
     stop_loss_pct: float = float(os.getenv("STOP_LOSS_PCT", "0.04"))
     take_profit_pct: float = float(os.getenv("TAKE_PROFIT_PCT", "0.08"))
