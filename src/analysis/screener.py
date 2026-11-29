@@ -175,3 +175,52 @@ def market_watch_symbols(raw_rows):
         seen.add(key)
         symbols.append(symbol)
     return symbols
+
+def market_scan_candidates(rows, limit=50):
+    """Select a bounded deep-analysis set after screening the entire market snapshot.
+
+    The candidate pool deliberately mixes liquidity, absolute daily movers,
+    positive real-investor net flow, and positive legal-investor net flow.
+    All rows are screened first; only expensive per-symbol history/fundamental
+    requests are capped.
+    """
+    valid = [
+        row for row in (rows or [])
+        if row.get("symbol") and row.get("ins_code") and row.get("last_toman", 0) > 0
+    ]
+    if limit is None or int(limit) <= 0:
+        return [row["symbol"] for row in valid]
+
+    cap = int(limit)
+    liquid_n = max(1, int(cap * 0.60))
+    mover_n = max(1, int(cap * 0.14))
+    real_n = max(1, int(cap * 0.14))
+    legal_n = max(1, cap - liquid_n - mover_n - real_n)
+
+    pools = [
+        sorted(valid, key=lambda x: x.get("value_toman", 0), reverse=True)[:liquid_n],
+        sorted(valid, key=lambda x: abs(x.get("change_pct", 0)), reverse=True)[:mover_n],
+        sorted(valid, key=lambda x: x.get("real_net_buy", 0), reverse=True)[:real_n],
+        sorted(valid, key=lambda x: x.get("legal_net_buy_value_toman", 0), reverse=True)[:legal_n],
+    ]
+    selected, seen = [], set()
+    for pool in pools:
+        for row in pool:
+            key = row.get("ins_code") or row["symbol"]
+            if key in seen:
+                continue
+            seen.add(key)
+            selected.append(row["symbol"])
+            if len(selected) >= cap:
+                return selected
+
+    for row in sorted(valid, key=lambda x: x.get("value_toman", 0), reverse=True):
+        key = row.get("ins_code") or row["symbol"]
+        if key in seen:
+            continue
+        seen.add(key)
+        selected.append(row["symbol"])
+        if len(selected) >= cap:
+            break
+    return selected
+
