@@ -139,7 +139,10 @@ def analyze_symbol(symbol_name, client, brs, tindex, cfg):
 
 def scan_symbols(symbols, client, brs, tindex, cfg):
     results = []
-    for symbol in tuple(symbols)[: cfg.max_symbols]:
+    universe = tuple(symbols)
+    if cfg.max_symbols > 0:
+        universe = universe[: cfg.max_symbols]
+    for symbol in universe:
         result = analyze_symbol(symbol, client, brs, tindex, cfg)
         results.append(result)
         signal = result["signal"]
