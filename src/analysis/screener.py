@@ -31,8 +31,18 @@ def market_rows(rows):
         sell_n = _num(r, "sell_N_Volume", "Sell_N_Volume")
         buy_count = _num(r, "buy_CountI", "Buy_CountI")
         sell_count = _num(r, "sell_CountI", "Sell_CountI")
+        buy_count_n = _num(r, "buy_CountN", "Buy_CountN")
+        sell_count_n = _num(r, "sell_CountN", "Sell_CountN")
         pct = ((last - yesterday) / yesterday * 100) if yesterday else 0
         net_real = buy_i - sell_i
+        net_legal = buy_n - sell_n
+        avg_legal_buy = buy_n / buy_count_n if buy_count_n else 0
+        avg_legal_sell = sell_n / sell_count_n if sell_count_n else 0
+        legal_power_ratio = (
+            avg_legal_buy / avg_legal_sell if avg_legal_sell
+            else (99.0 if avg_legal_buy else None)
+        ) if buy_count_n or sell_count_n else None
+        legal_money_inflow = net_legal > 0
         avg_buy = buy_i / buy_count if buy_count else 0
         avg_sell = sell_i / sell_count if sell_count else 0
         power_ratio = avg_buy / avg_sell if avg_sell else (99.0 if avg_buy else 0.0)
@@ -53,8 +63,13 @@ def market_rows(rows):
             "legal_sell_volume": sell_n,
             "real_buy_count": int(buy_count),
             "real_sell_count": int(sell_count),
+            "legal_buy_count": int(buy_count_n),
+            "legal_sell_count": int(sell_count_n),
             "real_net_buy": net_real,
             "real_buy_power_ratio": power_ratio,
+            "legal_net_buy": net_legal,
+            "legal_buy_power_ratio": legal_power_ratio,
+            "legal_money_inflow": legal_money_inflow,
             "smart_money": smart_money,
         })
     return result
@@ -82,8 +97,15 @@ def market_alerts(rows, client):
     first order-book level. Smart-money labels require positive net real
     investor volume and at least 1.5x per-capita buy power.
     """
-    buy_queues, sell_queues, smart_money = [], [], []
+    buy_queues, sell_queues, smart_money, legal_money = [], [], [], []
     for row in rows:
+        if row.get("legal_money_inflow") or row.get("legal_net_buy", 0) > 0:
+            legal_money.append({
+                "symbol": row["symbol"],
+                "net_buy_volume": row["legal_net_buy"],
+                "buy_power_ratio": row.get("legal_buy_power_ratio"),
+                "change_pct": row.get("change_pct", 0),
+            })
         if row.get("smart_money"):
             smart_money.append({
                 "symbol": row["symbol"],
@@ -115,7 +137,13 @@ def market_alerts(rows, client):
             buy_queues.append({"symbol": row["symbol"], "volume": buy_volume, "price": buy_price or upper})
         elif at_lower and sell_volume > 0 and buy_volume <= 0:
             sell_queues.append({"symbol": row["symbol"], "volume": sell_volume, "price": sell_price or lower})
-    return {"buy_queues": buy_queues, "sell_queues": sell_queues, "smart_money": smart_money}
+    legal_money.sort(key=lambda x: x["net_buy_volume"], reverse=True)
+    return {
+        "buy_queues": buy_queues,
+        "sell_queues": sell_queues,
+        "smart_money": smart_money,
+        "legal_money": legal_money,
+    }
 
 
 def top_gainers(rows, n=10):
