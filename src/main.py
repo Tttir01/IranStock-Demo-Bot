@@ -96,10 +96,10 @@ def _telegram_report(results, actions, snap, cfg, broker_status=None, broker_ord
         f"💰 سرمایه/ارزش پرتفوی: {snap['equity']:,.0f} تومان",
         f"📉 افت سرمایه: {snap['max_drawdown_pct']:.2f}٪",
         "",
-        "🏆 خروجی اسکن",
+        f"🏆 خروجی کامل اسکن ({len(ranked)} نماد دارای داده معتبر از {len(results)} نماد بررسی‌شده)",
     ]
 
-    for item in ranked[:10]:
+    for item in ranked:
         s = item["signal"]
         action = next(
             (a["action"] for a in actions if a["symbol"] == item["symbol"]),
@@ -119,14 +119,14 @@ def _telegram_report(results, actions, snap, cfg, broker_status=None, broker_ord
     lines.append("🔴 صف فروش: " + ( "، ".join(f"{x['symbol']} ({x['volume']:,.0f})" for x in alerts["sell_queues"]) if alerts["sell_queues"] else "مورد تأییدشده‌ای یافت نشد"))
     lines.append("💸 ورود پول هوشمند (معیار حقیقی):")
     if alerts["smart_money"]:
-        for x in sorted(alerts["smart_money"], key=lambda z: z["net_buy_volume"], reverse=True)[:10]:
+        for x in sorted(alerts["smart_money"], key=lambda z: z["net_buy_volume"], reverse=True):
             lines.append(f"• {x['symbol']} | خالص خرید حقیقی: {x['net_buy_volume']:,.0f} | قدرت خرید: {x['buy_power_ratio']:.2f}x")
     else:
         lines.append("• سیگنال ورود پول هوشمند با داده‌های موجود تأیید نشد.")
 
     lines.append("🏛️ ورود پول حقوقی (خالص خرید حقوقی):")
     if alerts.get("legal_money"):
-        for x in sorted(alerts["legal_money"], key=lambda z: z.get("net_buy_value_toman", 0), reverse=True)[:10]:
+        for x in sorted(alerts["legal_money"], key=lambda z: z.get("net_buy_value_toman", 0), reverse=True):
             ratio = x.get("buy_power_ratio")
             ratio_text = f" | قدرت خرید سرانه: {ratio:.2f}x" if ratio is not None else ""
             lines.append(f"• {x['symbol']} | برآورد ارزش خالص خرید حقوقی: {x.get('net_buy_value_toman', 0):,.0f} تومان | خالص حجم: {x['net_buy_volume']:,.0f}{ratio_text}")
