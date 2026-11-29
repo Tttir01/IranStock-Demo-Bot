@@ -1,6 +1,9 @@
 {
   "summary": {
     "symbols": [],
+    "market_universe": 3829,
+    "prescreened": 3829,
+    "deep_scanned": 0,
     "scanned": 0,
     "provider": "MULTI"
   },
@@ -15,13 +18,1701 @@
     "trades": 0,
     "max_drawdown_pct": 0.0
   },
-  "top_gainers": [],
-  "top_volume": [],
+  "top_gainers": [
+    {
+      "symbol": "فسوژ",
+      "last_toman": 0.0,
+      "close_toman": -128.0,
+      "change_pct": -100.0,
+      "volume": 0.0,
+      "value_toman": 0.0,
+      "ins_code": "56375665074210467",
+      "upper_limit": 44220.0,
+      "lower_limit": 41660.0,
+      "real_buy_volume": 0.0,
+      "real_sell_volume": 0.0,
+      "legal_buy_volume": 0.0,
+      "legal_sell_volume": 0.0,
+      "real_buy_count": 0,
+      "real_sell_count": 0,
+      "legal_buy_count": 0,
+      "legal_sell_count": 0,
+      "real_net_buy": 0.0,
+      "real_buy_power_ratio": 0.0,
+      "legal_net_buy": 0.0,
+      "legal_net_buy_value_toman": 0.0,
+      "legal_buy_power_ratio": null,
+      "legal_money_inflow": false,
+      "smart_money": false
+    },
+    {
+      "symbol": "دفارا",
+      "last_toman": 0.0,
+      "close_toman": -89.0,
+      "change_pct": -100.0,
+      "volume": 0.0,
+      "value_toman": 0.0,
+      "ins_code": "56550776668133562",
+      "upper_limit": 31490.0,
+      "lower_limit": 29670.0,
+      "real_buy_volume": 0.0,
+      "real_sell_volume": 0.0,
+      "legal_buy_volume": 0.0,
+      "legal_sell_volume": 0.0,
+      "real_buy_count": 0,
+      "real_sell_count": 0,
+      "legal_buy_count": 0,
+      "legal_sell_count": 0,
+      "real_net_buy": 0.0,
+      "real_buy_power_ratio": 0.0,
+      "legal_net_buy": 0.0,
+      "legal_net_buy_value_toman": 0.0,
+      "legal_buy_power_ratio": null,
+      "legal_money_inflow": false,
+      "smart_money": false
+    },
+    {
+      "symbol": "طتاص1001",
+      "last_toman": 0.0,
+      "close_toman": 0.0,
+      "change_pct": -100.0,
+      "volume": 0.0,
+      "value_toman": 0.0,
+      "ins_code": "56656543401709354",
+      "upper_limit": 100000.0,
+      "lower_limit": 1.0,
+      "real_buy_volume": 0.0,
+      "real_sell_volume": 0.0,
+      "legal_buy_volume": 0.0,
+      "legal_sell_volume": 0.0,
+      "real_buy_count": 0,
+      "real_sell_count": 0,
+      "legal_buy_count": 0,
+      "legal_sell_count": 0,
+      "real_net_buy": 0.0,
+      "real_buy_power_ratio": 0.0,
+      "legal_net_buy": 0.0,
+      "legal_net_buy_value_toman": 0.0,
+      "legal_buy_power_ratio": null,
+      "legal_money_inflow": false,
+      "smart_money": false
+    },
+    {
+      "symbol": "هدف",
+      "last_toman": 0.0,
+      "close_toman": 1.7,
+      "change_pct": -100.0,
+      "volume": 0.0,
+      "value_toman": 0.0,
+      "ins_code": "56712769076499345",
+      "upper_limit": 17173.0,
+      "lower_limit": 16173.0,
+      "real_buy_volume": 0.0,
+      "real_sell_volume": 0.0,
+      "legal_buy_volume": 0.0,
+      "legal_sell_volume": 0.0,
+      "real_buy_count": 0,
+      "real_sell_count": 0,
+      "legal_buy_count": 0,
+      "legal_sell_count": 0,
+      "real_net_buy": 0.0,
+      "real_buy_power_ratio": 0.0,
+      "legal_net_buy": 0.0,
+      "legal_net_buy_value_toman": 0.0,
+      "legal_buy_power_ratio": null,
+      "legal_money_inflow": false,
+      "smart_money": false
+    },
+    {
+      "symbol": "وكادو",
+      "last_toman": 0.0,
+      "close_toman": 18.0,
+      "change_pct": -100.0,
+      "volume": 0.0,
+      "value_toman": 0.0,
+      "ins_code": "56717416662584054",
+      "upper_limit": 6510.0,
+      "lower_limit": 6150.0,
+      "real_buy_volume": 0.0,
+      "real_sell_volume": 0.0,
+      "legal_buy_volume": 0.0,
+      "legal_sell_volume": 0.0,
+      "real_buy_count": 0,
+      "real_sell_count": 0,
+      "legal_buy_count": 0,
+      "legal_sell_count": 0,
+      "real_net_buy": 0.0,
+      "real_buy_power_ratio": 0.0,
+      "legal_net_buy": 0.0,
+      "legal_net_buy_value_toman": 0.0,
+      "legal_buy_power_ratio": null,
+      "legal_money_inflow": false,
+      "smart_money": false
+    },
+    {
+      "symbol": "طهرم1037",
+      "last_toman": 0.0,
+      "close_toman": 25.7,
+      "change_pct": -100.0,
+      "volume": 0.0,
+      "value_toman": 0.0,
+      "ins_code": "57034983342177082",
+      "upper_limit": 500000.0,
+      "lower_limit": 1.0,
+      "real_buy_volume": 0.0,
+      "real_sell_volume": 0.0,
+      "legal_buy_volume": 0.0,
+      "legal_sell_volume": 0.0,
+      "real_buy_count": 0,
+      "real_sell_count": 0,
+      "legal_buy_count": 0,
+      "legal_sell_count": 0,
+      "real_net_buy": 0.0,
+      "real_buy_power_ratio": 0.0,
+      "legal_net_buy": 0.0,
+      "legal_net_buy_value_toman": 0.0,
+      "legal_buy_power_ratio": null,
+      "legal_money_inflow": false,
+      "smart_money": false
+    },
+    {
+      "symbol": "فارس3",
+      "last_toman": 0.0,
+      "close_toman": -2.0,
+      "change_pct": -100.0,
+      "volume": 0.0,
+      "value_toman": 0.0,
+      "ins_code": "57068173404060378",
+      "upper_limit": 15880.0,
+      "lower_limit": 15880.0,
+      "real_buy_volume": 0.0,
+      "real_sell_volume": 0.0,
+      "legal_buy_volume": 0.0,
+      "legal_sell_volume": 0.0,
+      "real_buy_count": 0,
+      "real_sell_count": 0,
+      "legal_buy_count": 0,
+      "legal_sell_count": 0,
+      "real_net_buy": 0.0,
+      "real_buy_power_ratio": 0.0,
+      "legal_net_buy": 0.0,
+      "legal_net_buy_value_toman": 0.0,
+      "legal_buy_power_ratio": null,
+      "legal_money_inflow": false,
+      "smart_money": false
+    },
+    {
+      "symbol": "طبان1103",
+      "last_toman": 0.0,
+      "close_toman": 0.0,
+      "change_pct": -100.0,
+      "volume": 0.0,
+      "value_toman": 0.0,
+      "ins_code": "57116550936368984",
+      "upper_limit": 100000.0,
+      "lower_limit": 1.0,
+      "real_buy_volume": 0.0,
+      "real_sell_volume": 0.0,
+      "legal_buy_volume": 0.0,
+      "legal_sell_volume": 0.0,
+      "real_buy_count": 0,
+      "real_sell_count": 0,
+      "legal_buy_count": 0,
+      "legal_sell_count": 0,
+      "real_net_buy": 0.0,
+      "real_buy_power_ratio": 0.0,
+      "legal_net_buy": 0.0,
+      "legal_net_buy_value_toman": 0.0,
+      "legal_buy_power_ratio": null,
+      "legal_money_inflow": false,
+      "smart_money": false
+    },
+    {
+      "symbol": "طهرم1139",
+      "last_toman": 0.0,
+      "close_toman": -455.5,
+      "change_pct": -100.0,
+      "volume": 0.0,
+      "value_toman": 0.0,
+      "ins_code": "57524447983070575",
+      "upper_limit": 500000.0,
+      "lower_limit": 1.0,
+      "real_buy_volume": 0.0,
+      "real_sell_volume": 0.0,
+      "legal_buy_volume": 0.0,
+      "legal_sell_volume": 0.0,
+      "real_buy_count": 0,
+      "real_sell_count": 0,
+      "legal_buy_count": 0,
+      "legal_sell_count": 0,
+      "real_net_buy": 0.0,
+      "real_buy_power_ratio": 0.0,
+      "legal_net_buy": 0.0,
+      "legal_net_buy_value_toman": 0.0,
+      "legal_buy_power_ratio": null,
+      "legal_money_inflow": false,
+      "smart_money": false
+    },
+    {
+      "symbol": "ضهرم1042",
+      "last_toman": 0.0,
+      "close_toman": 78.0,
+      "change_pct": -100.0,
+      "volume": 0.0,
+      "value_toman": 0.0,
+      "ins_code": "57597726475581654",
+      "upper_limit": 500000.0,
+      "lower_limit": 1.0,
+      "real_buy_volume": 0.0,
+      "real_sell_volume": 0.0,
+      "legal_buy_volume": 0.0,
+      "legal_sell_volume": 0.0,
+      "real_buy_count": 0,
+      "real_sell_count": 0,
+      "legal_buy_count": 0,
+      "legal_sell_count": 0,
+      "real_net_buy": 0.0,
+      "real_buy_power_ratio": 0.0,
+      "legal_net_buy": 0.0,
+      "legal_net_buy_value_toman": 0.0,
+      "legal_buy_power_ratio": null,
+      "legal_money_inflow": false,
+      "smart_money": false
+    }
+  ],
+  "top_volume": [
+    {
+      "symbol": "فسوژ",
+      "last_toman": 0.0,
+      "close_toman": -128.0,
+      "change_pct": -100.0,
+      "volume": 0.0,
+      "value_toman": 0.0,
+      "ins_code": "56375665074210467",
+      "upper_limit": 44220.0,
+      "lower_limit": 41660.0,
+      "real_buy_volume": 0.0,
+      "real_sell_volume": 0.0,
+      "legal_buy_volume": 0.0,
+      "legal_sell_volume": 0.0,
+      "real_buy_count": 0,
+      "real_sell_count": 0,
+      "legal_buy_count": 0,
+      "legal_sell_count": 0,
+      "real_net_buy": 0.0,
+      "real_buy_power_ratio": 0.0,
+      "legal_net_buy": 0.0,
+      "legal_net_buy_value_toman": 0.0,
+      "legal_buy_power_ratio": null,
+      "legal_money_inflow": false,
+      "smart_money": false
+    },
+    {
+      "symbol": "دفارا",
+      "last_toman": 0.0,
+      "close_toman": -89.0,
+      "change_pct": -100.0,
+      "volume": 0.0,
+      "value_toman": 0.0,
+      "ins_code": "56550776668133562",
+      "upper_limit": 31490.0,
+      "lower_limit": 29670.0,
+      "real_buy_volume": 0.0,
+      "real_sell_volume": 0.0,
+      "legal_buy_volume": 0.0,
+      "legal_sell_volume": 0.0,
+      "real_buy_count": 0,
+      "real_sell_count": 0,
+      "legal_buy_count": 0,
+      "legal_sell_count": 0,
+      "real_net_buy": 0.0,
+      "real_buy_power_ratio": 0.0,
+      "legal_net_buy": 0.0,
+      "legal_net_buy_value_toman": 0.0,
+      "legal_buy_power_ratio": null,
+      "legal_money_inflow": false,
+      "smart_money": false
+    },
+    {
+      "symbol": "طتاص1001",
+      "last_toman": 0.0,
+      "close_toman": 0.0,
+      "change_pct": -100.0,
+      "volume": 0.0,
+      "value_toman": 0.0,
+      "ins_code": "56656543401709354",
+      "upper_limit": 100000.0,
+      "lower_limit": 1.0,
+      "real_buy_volume": 0.0,
+      "real_sell_volume": 0.0,
+      "legal_buy_volume": 0.0,
+      "legal_sell_volume": 0.0,
+      "real_buy_count": 0,
+      "real_sell_count": 0,
+      "legal_buy_count": 0,
+      "legal_sell_count": 0,
+      "real_net_buy": 0.0,
+      "real_buy_power_ratio": 0.0,
+      "legal_net_buy": 0.0,
+      "legal_net_buy_value_toman": 0.0,
+      "legal_buy_power_ratio": null,
+      "legal_money_inflow": false,
+      "smart_money": false
+    },
+    {
+      "symbol": "هدف",
+      "last_toman": 0.0,
+      "close_toman": 1.7,
+      "change_pct": -100.0,
+      "volume": 0.0,
+      "value_toman": 0.0,
+      "ins_code": "56712769076499345",
+      "upper_limit": 17173.0,
+      "lower_limit": 16173.0,
+      "real_buy_volume": 0.0,
+      "real_sell_volume": 0.0,
+      "legal_buy_volume": 0.0,
+      "legal_sell_volume": 0.0,
+      "real_buy_count": 0,
+      "real_sell_count": 0,
+      "legal_buy_count": 0,
+      "legal_sell_count": 0,
+      "real_net_buy": 0.0,
+      "real_buy_power_ratio": 0.0,
+      "legal_net_buy": 0.0,
+      "legal_net_buy_value_toman": 0.0,
+      "legal_buy_power_ratio": null,
+      "legal_money_inflow": false,
+      "smart_money": false
+    },
+    {
+      "symbol": "وكادو",
+      "last_toman": 0.0,
+      "close_toman": 18.0,
+      "change_pct": -100.0,
+      "volume": 0.0,
+      "value_toman": 0.0,
+      "ins_code": "56717416662584054",
+      "upper_limit": 6510.0,
+      "lower_limit": 6150.0,
+      "real_buy_volume": 0.0,
+      "real_sell_volume": 0.0,
+      "legal_buy_volume": 0.0,
+      "legal_sell_volume": 0.0,
+      "real_buy_count": 0,
+      "real_sell_count": 0,
+      "legal_buy_count": 0,
+      "legal_sell_count": 0,
+      "real_net_buy": 0.0,
+      "real_buy_power_ratio": 0.0,
+      "legal_net_buy": 0.0,
+      "legal_net_buy_value_toman": 0.0,
+      "legal_buy_power_ratio": null,
+      "legal_money_inflow": false,
+      "smart_money": false
+    },
+    {
+      "symbol": "طهرم1037",
+      "last_toman": 0.0,
+      "close_toman": 25.7,
+      "change_pct": -100.0,
+      "volume": 0.0,
+      "value_toman": 0.0,
+      "ins_code": "57034983342177082",
+      "upper_limit": 500000.0,
+      "lower_limit": 1.0,
+      "real_buy_volume": 0.0,
+      "real_sell_volume": 0.0,
+      "legal_buy_volume": 0.0,
+      "legal_sell_volume": 0.0,
+      "real_buy_count": 0,
+      "real_sell_count": 0,
+      "legal_buy_count": 0,
+      "legal_sell_count": 0,
+      "real_net_buy": 0.0,
+      "real_buy_power_ratio": 0.0,
+      "legal_net_buy": 0.0,
+      "legal_net_buy_value_toman": 0.0,
+      "legal_buy_power_ratio": null,
+      "legal_money_inflow": false,
+      "smart_money": false
+    },
+    {
+      "symbol": "فارس3",
+      "last_toman": 0.0,
+      "close_toman": -2.0,
+      "change_pct": -100.0,
+      "volume": 0.0,
+      "value_toman": 0.0,
+      "ins_code": "57068173404060378",
+      "upper_limit": 15880.0,
+      "lower_limit": 15880.0,
+      "real_buy_volume": 0.0,
+      "real_sell_volume": 0.0,
+      "legal_buy_volume": 0.0,
+      "legal_sell_volume": 0.0,
+      "real_buy_count": 0,
+      "real_sell_count": 0,
+      "legal_buy_count": 0,
+      "legal_sell_count": 0,
+      "real_net_buy": 0.0,
+      "real_buy_power_ratio": 0.0,
+      "legal_net_buy": 0.0,
+      "legal_net_buy_value_toman": 0.0,
+      "legal_buy_power_ratio": null,
+      "legal_money_inflow": false,
+      "smart_money": false
+    },
+    {
+      "symbol": "طبان1103",
+      "last_toman": 0.0,
+      "close_toman": 0.0,
+      "change_pct": -100.0,
+      "volume": 0.0,
+      "value_toman": 0.0,
+      "ins_code": "57116550936368984",
+      "upper_limit": 100000.0,
+      "lower_limit": 1.0,
+      "real_buy_volume": 0.0,
+      "real_sell_volume": 0.0,
+      "legal_buy_volume": 0.0,
+      "legal_sell_volume": 0.0,
+      "real_buy_count": 0,
+      "real_sell_count": 0,
+      "legal_buy_count": 0,
+      "legal_sell_count": 0,
+      "real_net_buy": 0.0,
+      "real_buy_power_ratio": 0.0,
+      "legal_net_buy": 0.0,
+      "legal_net_buy_value_toman": 0.0,
+      "legal_buy_power_ratio": null,
+      "legal_money_inflow": false,
+      "smart_money": false
+    },
+    {
+      "symbol": "طهرم1139",
+      "last_toman": 0.0,
+      "close_toman": -455.5,
+      "change_pct": -100.0,
+      "volume": 0.0,
+      "value_toman": 0.0,
+      "ins_code": "57524447983070575",
+      "upper_limit": 500000.0,
+      "lower_limit": 1.0,
+      "real_buy_volume": 0.0,
+      "real_sell_volume": 0.0,
+      "legal_buy_volume": 0.0,
+      "legal_sell_volume": 0.0,
+      "real_buy_count": 0,
+      "real_sell_count": 0,
+      "legal_buy_count": 0,
+      "legal_sell_count": 0,
+      "real_net_buy": 0.0,
+      "real_buy_power_ratio": 0.0,
+      "legal_net_buy": 0.0,
+      "legal_net_buy_value_toman": 0.0,
+      "legal_buy_power_ratio": null,
+      "legal_money_inflow": false,
+      "smart_money": false
+    },
+    {
+      "symbol": "ضهرم1042",
+      "last_toman": 0.0,
+      "close_toman": 78.0,
+      "change_pct": -100.0,
+      "volume": 0.0,
+      "value_toman": 0.0,
+      "ins_code": "57597726475581654",
+      "upper_limit": 500000.0,
+      "lower_limit": 1.0,
+      "real_buy_volume": 0.0,
+      "real_sell_volume": 0.0,
+      "legal_buy_volume": 0.0,
+      "legal_sell_volume": 0.0,
+      "real_buy_count": 0,
+      "real_sell_count": 0,
+      "legal_buy_count": 0,
+      "legal_sell_count": 0,
+      "real_net_buy": 0.0,
+      "real_buy_power_ratio": 0.0,
+      "legal_net_buy": 0.0,
+      "legal_net_buy_value_toman": 0.0,
+      "legal_buy_power_ratio": null,
+      "legal_money_inflow": false,
+      "smart_money": false
+    }
+  ],
   "market_alerts": {
     "buy_queues": [],
-    "sell_queues": [],
+    "sell_queues": [
+      {
+        "symbol": "فارس3",
+        "volume": 56.0,
+        "price": 15880.0
+      },
+      {
+        "symbol": "آسيا3",
+        "volume": 87.0,
+        "price": 5430.0
+      },
+      {
+        "symbol": "شسپا3",
+        "volume": 8.0,
+        "price": 39260.0
+      },
+      {
+        "symbol": "پسهند3",
+        "volume": 1.0,
+        "price": 31630.0
+      },
+      {
+        "symbol": "ضستا9058",
+        "volume": 2.0,
+        "price": 1.0
+      },
+      {
+        "symbol": "خمهر3",
+        "volume": 8.0,
+        "price": 4720.0
+      },
+      {
+        "symbol": "كاذر3",
+        "volume": 1.0,
+        "price": 7800.0
+      },
+      {
+        "symbol": "ضبساما924",
+        "volume": 1.0,
+        "price": 4202.0
+      },
+      {
+        "symbol": "ثپرديس3",
+        "volume": 52.0,
+        "price": 6640.0
+      },
+      {
+        "symbol": "زفجر3",
+        "volume": 2.0,
+        "price": 72220.0
+      },
+      {
+        "symbol": "ثشاهد3",
+        "volume": 57.0,
+        "price": 15620.0
+      },
+      {
+        "symbol": "محتشم3",
+        "volume": 10.0,
+        "price": 20690.0
+      },
+      {
+        "symbol": "خودرو3",
+        "volume": 65.0,
+        "price": 812.0
+      },
+      {
+        "symbol": "طذوب1028",
+        "volume": 1.0,
+        "price": 195.0
+      },
+      {
+        "symbol": "طستا9053",
+        "volume": 1.0,
+        "price": 1.0
+      },
+      {
+        "symbol": "زبينا",
+        "volume": 194.0,
+        "price": 22100.0
+      },
+      {
+        "symbol": "ثمسكن3",
+        "volume": 3.0,
+        "price": 4640.0
+      },
+      {
+        "symbol": "ثرود3",
+        "volume": 3.0,
+        "price": 8690.0
+      },
+      {
+        "symbol": "رتاپ3",
+        "volume": 26.0,
+        "price": 11500.0
+      },
+      {
+        "symbol": "ضبساما932",
+        "volume": 1.0,
+        "price": 48.0
+      },
+      {
+        "symbol": "سمازن3",
+        "volume": 6.0,
+        "price": 137100.0
+      },
+      {
+        "symbol": "زنگان3",
+        "volume": 3.0,
+        "price": 10100.0
+      },
+      {
+        "symbol": "ضصاد9036",
+        "volume": 2.0,
+        "price": 619.0
+      },
+      {
+        "symbol": "حتوكا3",
+        "volume": 2.0,
+        "price": 4130.0
+      },
+      {
+        "symbol": "طپيك9000",
+        "volume": 1.0,
+        "price": 400.0
+      },
+      {
+        "symbol": "طستا9047",
+        "volume": 1.0,
+        "price": 1.0
+      },
+      {
+        "symbol": "گام060717",
+        "volume": 1.0,
+        "price": 739980.0
+      },
+      {
+        "symbol": "اميد3",
+        "volume": 6.0,
+        "price": 4830.0
+      },
+      {
+        "symbol": "پدرخش3",
+        "volume": 3.0,
+        "price": 8360.0
+      },
+      {
+        "symbol": "اسياتك3",
+        "volume": 29.0,
+        "price": 6040.0
+      },
+      {
+        "symbol": "طملي1429",
+        "volume": 1.0,
+        "price": 18000.0
+      },
+      {
+        "symbol": "وپايا",
+        "volume": 1.0,
+        "price": 2823.0
+      },
+      {
+        "symbol": "طجار1081",
+        "volume": 1.0,
+        "price": 115.0
+      },
+      {
+        "symbol": "تكشا3",
+        "volume": 6.0,
+        "price": 12910.0
+      },
+      {
+        "symbol": "وكار3",
+        "volume": 2.0,
+        "price": 7880.0
+      },
+      {
+        "symbol": "پاريز3",
+        "volume": 20.0,
+        "price": 48420.0
+      },
+      {
+        "symbol": "ضدزاگرس907",
+        "volume": 1.0,
+        "price": 8540.0
+      },
+      {
+        "symbol": "اراد2412",
+        "volume": 1.0,
+        "price": 845770.0
+      },
+      {
+        "symbol": "حگهر",
+        "volume": 1.0,
+        "price": 3660.0
+      },
+      {
+        "symbol": "فنر3",
+        "volume": 15.0,
+        "price": 10720.0
+      },
+      {
+        "symbol": "تبرك3",
+        "volume": 5.0,
+        "price": 32650.0
+      },
+      {
+        "symbol": "طبان9000",
+        "volume": 1.0,
+        "price": 8.0
+      },
+      {
+        "symbol": "غشان3",
+        "volume": 11.0,
+        "price": 6530.0
+      },
+      {
+        "symbol": "طستا9055",
+        "volume": 15.0,
+        "price": 2.0
+      },
+      {
+        "symbol": "طسپا9023",
+        "volume": 1.0,
+        "price": 3.0
+      },
+      {
+        "symbol": "سنوين",
+        "volume": 168.0,
+        "price": 5710.0
+      },
+      {
+        "symbol": "حسير3",
+        "volume": 2.0,
+        "price": 9490.0
+      },
+      {
+        "symbol": "دحاوي",
+        "volume": 10.0,
+        "price": 9490.0
+      },
+      {
+        "symbol": "طذوب9033",
+        "volume": 2.0,
+        "price": 1.0
+      },
+      {
+        "symbol": "ثنوسا3",
+        "volume": 29.0,
+        "price": 12480.0
+      },
+      {
+        "symbol": "غدام3",
+        "volume": 7.0,
+        "price": 75650.0
+      },
+      {
+        "symbol": "فنورد3",
+        "volume": 2.0,
+        "price": 16150.0
+      },
+      {
+        "symbol": "سهگمت3",
+        "volume": 2.0,
+        "price": 199400.0
+      },
+      {
+        "symbol": "طفرابورس925",
+        "volume": 1.0,
+        "price": 3510.0
+      },
+      {
+        "symbol": "وگستر3",
+        "volume": 3.0,
+        "price": 12290.0
+      },
+      {
+        "symbol": "طملت9038",
+        "volume": 1.0,
+        "price": 2.0
+      },
+      {
+        "symbol": "ضجار9021",
+        "volume": 2.0,
+        "price": 2.0
+      },
+      {
+        "symbol": "خيمن3",
+        "volume": 9.0,
+        "price": 7060.0
+      },
+      {
+        "symbol": "چكاپا3",
+        "volume": 31.0,
+        "price": 3910.0
+      },
+      {
+        "symbol": "كلوند3",
+        "volume": 5.0,
+        "price": 10480.0
+      },
+      {
+        "symbol": "پي پاد3",
+        "volume": 2.0,
+        "price": 11350.0
+      },
+      {
+        "symbol": "بامداد",
+        "volume": 2.0,
+        "price": 220000.0
+      },
+      {
+        "symbol": "غگلستا",
+        "volume": 2.0,
+        "price": 23050.0
+      },
+      {
+        "symbol": "ورنا3",
+        "volume": 19.0,
+        "price": 7180.0
+      },
+      {
+        "symbol": "ولپارس3",
+        "volume": 23.0,
+        "price": 7640.0
+      },
+      {
+        "symbol": "غدام",
+        "volume": 41.0,
+        "price": 75010.0
+      },
+      {
+        "symbol": "سيلام3",
+        "volume": 1.0,
+        "price": 25450.0
+      },
+      {
+        "symbol": "زمگسا",
+        "volume": 171.0,
+        "price": 128700.0
+      },
+      {
+        "symbol": "ضمخا1049",
+        "volume": 1.0,
+        "price": 1000.0
+      },
+      {
+        "symbol": "ضذوب9044",
+        "volume": 124.0,
+        "price": 1.0
+      },
+      {
+        "symbol": "طجار1082",
+        "volume": 1.0,
+        "price": 115.0
+      },
+      {
+        "symbol": "ضپيك9006",
+        "volume": 1.0,
+        "price": 500.0
+      },
+      {
+        "symbol": "توريل3",
+        "volume": 14.0,
+        "price": 4910.0
+      },
+      {
+        "symbol": "طاطلس090806",
+        "volume": 1.0,
+        "price": 500.0
+      },
+      {
+        "symbol": "تكيميا3",
+        "volume": 7.0,
+        "price": 2761.0
+      },
+      {
+        "symbol": "شخارك3",
+        "volume": 20.0,
+        "price": 143700.0
+      },
+      {
+        "symbol": "چكاوه3",
+        "volume": 1.0,
+        "price": 21940.0
+      },
+      {
+        "symbol": "ساروج3",
+        "volume": 8.0,
+        "price": 79770.0
+      },
+      {
+        "symbol": "اراد1712",
+        "volume": 1.0,
+        "price": 930000.0
+      },
+      {
+        "symbol": "وپخش3",
+        "volume": 46.0,
+        "price": 74160.0
+      },
+      {
+        "symbol": "عصائب",
+        "volume": 1.0,
+        "price": 4232047.0
+      },
+      {
+        "symbol": "بانيان3",
+        "volume": 15.0,
+        "price": 23470.0
+      },
+      {
+        "symbol": "خساپا3",
+        "volume": 79.0,
+        "price": 686.0
+      },
+      {
+        "symbol": "اميد",
+        "volume": 5.0,
+        "price": 4760.0
+      },
+      {
+        "symbol": "كاريز3",
+        "volume": 1.0,
+        "price": 28990.0
+      },
+      {
+        "symbol": "فلوله3",
+        "volume": 1.0,
+        "price": 3340.0
+      },
+      {
+        "symbol": "كپشير3",
+        "volume": 15.0,
+        "price": 37370.0
+      },
+      {
+        "symbol": "شاوان3",
+        "volume": 10.0,
+        "price": 54820.0
+      },
+      {
+        "symbol": "ثبهساز3",
+        "volume": 74.0,
+        "price": 2814.0
+      },
+      {
+        "symbol": "سهرمز3",
+        "volume": 2.0,
+        "price": 24740.0
+      },
+      {
+        "symbol": "بيوتيك3",
+        "volume": 76.0,
+        "price": 54040.0
+      },
+      {
+        "symbol": "ونگين",
+        "volume": 1.0,
+        "price": 19680.0
+      },
+      {
+        "symbol": "پردي",
+        "volume": 1.0,
+        "price": 8200.0
+      },
+      {
+        "symbol": "كوچين3",
+        "volume": 1.0,
+        "price": 26860.0
+      },
+      {
+        "symbol": "ضملت9047",
+        "volume": 2.0,
+        "price": 2.0
+      },
+      {
+        "symbol": "آ س پ3",
+        "volume": 4.0,
+        "price": 19370.0
+      },
+      {
+        "symbol": "پا ه 13",
+        "volume": 1.0,
+        "price": 5800.0
+      },
+      {
+        "symbol": "دابور3",
+        "volume": 28.0,
+        "price": 101900.0
+      },
+      {
+        "symbol": "فسرب3",
+        "volume": 1.0,
+        "price": 3280.0
+      },
+      {
+        "symbol": "طمخا9019",
+        "volume": 1.0,
+        "price": 195.0
+      },
+      {
+        "symbol": "كگاز3",
+        "volume": 1.0,
+        "price": 58290.0
+      },
+      {
+        "symbol": "دشيمي3",
+        "volume": 2.0,
+        "price": 53500.0
+      },
+      {
+        "symbol": "كمدي",
+        "volume": 2.0,
+        "price": 6000.0
+      },
+      {
+        "symbol": "رپويا",
+        "volume": 60.0,
+        "price": 5880.0
+      },
+      {
+        "symbol": "زكشت",
+        "volume": 2.0,
+        "price": 18760.0
+      },
+      {
+        "symbol": "حسير",
+        "volume": 1.0,
+        "price": 9430.0
+      },
+      {
+        "symbol": "بالبر3",
+        "volume": 2.0,
+        "price": 32670.0
+      },
+      {
+        "symbol": "زكشت3",
+        "volume": 6.0,
+        "price": 18850.0
+      },
+      {
+        "symbol": "طذوب9036",
+        "volume": 4.0,
+        "price": 1.0
+      },
+      {
+        "symbol": "شگل3",
+        "volume": 30.0,
+        "price": 4200.0
+      },
+      {
+        "symbol": "خچرخش3",
+        "volume": 1.0,
+        "price": 40420.0
+      },
+      {
+        "symbol": "وساخت3",
+        "volume": 19.0,
+        "price": 2610.0
+      },
+      {
+        "symbol": "غشان",
+        "volume": 1.0,
+        "price": 6520.0
+      },
+      {
+        "symbol": "شپاكسا3",
+        "volume": 23.0,
+        "price": 3120.0
+      },
+      {
+        "symbol": "ضجوا1002",
+        "volume": 1.0,
+        "price": 27300.0
+      },
+      {
+        "symbol": "خموتور3",
+        "volume": 4.0,
+        "price": 3480.0
+      },
+      {
+        "symbol": "غاذر3",
+        "volume": 2.0,
+        "price": 42510.0
+      },
+      {
+        "symbol": "طمخا9021",
+        "volume": 1.0,
+        "price": 95.0
+      },
+      {
+        "symbol": "خلنت3",
+        "volume": 14.0,
+        "price": 9740.0
+      },
+      {
+        "symbol": "شفن3",
+        "volume": 1.0,
+        "price": 9490.0
+      },
+      {
+        "symbol": "دپارس3",
+        "volume": 42.0,
+        "price": 96190.0
+      },
+      {
+        "symbol": "زگلدشت3",
+        "volume": 3.0,
+        "price": 17430.0
+      },
+      {
+        "symbol": "تملت3",
+        "volume": 2.0,
+        "price": 2871.0
+      },
+      {
+        "symbol": "ددانا3",
+        "volume": 19.0,
+        "price": 25690.0
+      },
+      {
+        "symbol": "حريل3",
+        "volume": 5.0,
+        "price": 3760.0
+      },
+      {
+        "symbol": "غپونه3",
+        "volume": 8.0,
+        "price": 12900.0
+      },
+      {
+        "symbol": "خشرق3",
+        "volume": 1.0,
+        "price": 4310.0
+      },
+      {
+        "symbol": "طاطلس090810",
+        "volume": 1.0,
+        "price": 5.0
+      },
+      {
+        "symbol": "طجار9016",
+        "volume": 1.0,
+        "price": 3.0
+      },
+      {
+        "symbol": "شپاس3",
+        "volume": 2.0,
+        "price": 67560.0
+      },
+      {
+        "symbol": "قتربت3",
+        "volume": 3.0,
+        "price": 10160.0
+      },
+      {
+        "symbol": "ددام",
+        "volume": 309.0,
+        "price": 16150.0
+      },
+      {
+        "symbol": "خاذين3",
+        "volume": 42.0,
+        "price": 3830.0
+      },
+      {
+        "symbol": "زمگسا3",
+        "volume": 12.0,
+        "price": 129000.0
+      },
+      {
+        "symbol": "ضهمن9033",
+        "volume": 1.0,
+        "price": 986.0
+      },
+      {
+        "symbol": "ضجار1081",
+        "volume": 1.0,
+        "price": 480.0
+      },
+      {
+        "symbol": "ضجار9024",
+        "volume": 4.0,
+        "price": 1.0
+      },
+      {
+        "symbol": "ضپيك1041",
+        "volume": 1.0,
+        "price": 11480.0
+      },
+      {
+        "symbol": "ضذوب9042",
+        "volume": 4.0,
+        "price": 1.0
+      },
+      {
+        "symbol": "ضذوب9043",
+        "volume": 10.0,
+        "price": 1.0
+      },
+      {
+        "symbol": "طاطلس090809",
+        "volume": 1.0,
+        "price": 10.0
+      },
+      {
+        "symbol": "طهمن9032",
+        "volume": 1.0,
+        "price": 89.0
+      },
+      {
+        "symbol": "طجار1080",
+        "volume": 1.0,
+        "price": 115.0
+      },
+      {
+        "symbol": "طجار9012",
+        "volume": 1.0,
+        "price": 5.0
+      },
+      {
+        "symbol": "طدرو1010",
+        "volume": 1.0,
+        "price": 39000.0
+      },
+      {
+        "symbol": "طسپا9021",
+        "volume": 1.0,
+        "price": 5.0
+      },
+      {
+        "symbol": "طسپا9022",
+        "volume": 1.0,
+        "price": 15.0
+      },
+      {
+        "symbol": "طستا9052",
+        "volume": 1.0,
+        "price": 4.0
+      },
+      {
+        "symbol": "طذوب9034",
+        "volume": 1.0,
+        "price": 1.0
+      },
+      {
+        "symbol": "ثجنوب3",
+        "volume": 3.0,
+        "price": 25460.0
+      },
+      {
+        "symbol": "قپيرا3",
+        "volume": 1.0,
+        "price": 28920.0
+      },
+      {
+        "symbol": "فسازان3",
+        "volume": 3.0,
+        "price": 17990.0
+      },
+      {
+        "symbol": "قصفها3",
+        "volume": 11.0,
+        "price": 2968.0
+      },
+      {
+        "symbol": "دعبيد3",
+        "volume": 127.0,
+        "price": 25410.0
+      },
+      {
+        "symbol": "نيروترانسفو3",
+        "volume": 9.0,
+        "price": 21350.0
+      },
+      {
+        "symbol": "پا ر 48",
+        "volume": 1.0,
+        "price": 5600.0
+      },
+      {
+        "symbol": "دكيمي3",
+        "volume": 9.0,
+        "price": 78580.0
+      },
+      {
+        "symbol": "ختوقا3",
+        "volume": 106.0,
+        "price": 9640.0
+      },
+      {
+        "symbol": "كاسپين3",
+        "volume": 15.0,
+        "price": 47200.0
+      },
+      {
+        "symbol": "زشگزا3",
+        "volume": 6.0,
+        "price": 47680.0
+      },
+      {
+        "symbol": "اگ060459",
+        "volume": 1.0,
+        "price": 796430.0
+      },
+      {
+        "symbol": "كيمياتك3",
+        "volume": 4.0,
+        "price": 26610.0
+      },
+      {
+        "symbol": "ولنوين3",
+        "volume": 2.0,
+        "price": 3740.0
+      },
+      {
+        "symbol": "ميدي",
+        "volume": 1.0,
+        "price": 6000.0
+      },
+      {
+        "symbol": "اردستان3",
+        "volume": 3.0,
+        "price": 36350.0
+      },
+      {
+        "symbol": "ثاميد3",
+        "volume": 33.0,
+        "price": 2675.0
+      },
+      {
+        "symbol": "فولاژ3",
+        "volume": 2.0,
+        "price": 7290.0
+      },
+      {
+        "symbol": "نطرين3",
+        "volume": 2.0,
+        "price": 3140.0
+      },
+      {
+        "symbol": "سپابهمن",
+        "volume": 1.0,
+        "price": 145000.0
+      },
+      {
+        "symbol": "مي ه 12",
+        "volume": 1.0,
+        "price": 5999.0
+      },
+      {
+        "symbol": "ساروج",
+        "volume": 41.0,
+        "price": 79580.0
+      },
+      {
+        "symbol": "ميهن3",
+        "volume": 2.0,
+        "price": 3320.0
+      },
+      {
+        "symbol": "غشهداب3",
+        "volume": 3.0,
+        "price": 3750.0
+      },
+      {
+        "symbol": "بساما3",
+        "volume": 20.0,
+        "price": 11970.0
+      },
+      {
+        "symbol": "پااسفند",
+        "volume": 1.0,
+        "price": 5190.0
+      },
+      {
+        "symbol": "درهآور3",
+        "volume": 5.0,
+        "price": 15290.0
+      },
+      {
+        "symbol": "وساپا3",
+        "volume": 33.0,
+        "price": 9480.0
+      },
+      {
+        "symbol": "كماسه3",
+        "volume": 19.0,
+        "price": 5280.0
+      },
+      {
+        "symbol": "پويا",
+        "volume": 1.0,
+        "price": 794640.0
+      },
+      {
+        "symbol": "ولراز",
+        "volume": 5.0,
+        "price": 8670.0
+      },
+      {
+        "symbol": "وسديد",
+        "volume": 4.0,
+        "price": 3070.0
+      },
+      {
+        "symbol": "درازي",
+        "volume": 18.0,
+        "price": 68390.0
+      },
+      {
+        "symbol": "پارسان3",
+        "volume": 11.0,
+        "price": 48450.0
+      },
+      {
+        "symbol": "حآسا",
+        "volume": 2.0,
+        "price": 6680.0
+      },
+      {
+        "symbol": "غگلستا3",
+        "volume": 2.0,
+        "price": 23090.0
+      },
+      {
+        "symbol": "قنيشا3",
+        "volume": 8.0,
+        "price": 4700.0
+      },
+      {
+        "symbol": "دكوثر3",
+        "volume": 15.0,
+        "price": 25010.0
+      },
+      {
+        "symbol": "كرمان3",
+        "volume": 29.0,
+        "price": 1849.0
+      },
+      {
+        "symbol": "شتوكا3",
+        "volume": 16.0,
+        "price": 26280.0
+      },
+      {
+        "symbol": "كم ه 12",
+        "volume": 1.0,
+        "price": 5989.0
+      },
+      {
+        "symbol": "قنيشا",
+        "volume": 5.0,
+        "price": 4630.0
+      },
+      {
+        "symbol": "ثتران3",
+        "volume": 33.0,
+        "price": 12580.0
+      },
+      {
+        "symbol": "پا ر 47",
+        "volume": 1.0,
+        "price": 5590.0
+      },
+      {
+        "symbol": "مشير0602",
+        "volume": 1.0,
+        "price": 821414.0
+      },
+      {
+        "symbol": "حگهر3",
+        "volume": 1.0,
+        "price": 3680.0
+      },
+      {
+        "symbol": "كمرجان3",
+        "volume": 1.0,
+        "price": 6410.0
+      },
+      {
+        "symbol": "آباد",
+        "volume": 466.0,
+        "price": 2490.0
+      },
+      {
+        "symbol": "گام060613",
+        "volume": 1.0,
+        "price": 754980.0
+      },
+      {
+        "symbol": "آرمان",
+        "volume": 6.0,
+        "price": 2699.0
+      },
+      {
+        "symbol": "آلومينا3",
+        "volume": 13.0,
+        "price": 335400.0
+      },
+      {
+        "symbol": "گام060216",
+        "volume": 1.0,
+        "price": 849980.0
+      },
+      {
+        "symbol": "كپرسپوليس3",
+        "volume": 7.0,
+        "price": 13120.0
+      },
+      {
+        "symbol": "سشمال3",
+        "volume": 1.0,
+        "price": 24460.0
+      },
+      {
+        "symbol": "واتي3",
+        "volume": 1.0,
+        "price": 9550.0
+      },
+      {
+        "symbol": "خگستر3",
+        "volume": 44.0,
+        "price": 4970.0
+      },
+      {
+        "symbol": "دسبحا3",
+        "volume": 3.0,
+        "price": 9760.0
+      },
+      {
+        "symbol": "كساوه3",
+        "volume": 2.0,
+        "price": 50930.0
+      },
+      {
+        "symbol": "دزاگرس3",
+        "volume": 55.0,
+        "price": 42200.0
+      },
+      {
+        "symbol": "دكيمي",
+        "volume": 38.0,
+        "price": 78490.0
+      },
+      {
+        "symbol": "صنوآور04",
+        "volume": 1.0,
+        "price": 995000.0
+      },
+      {
+        "symbol": "دزهراوي3",
+        "volume": 2.0,
+        "price": 6770.0
+      },
+      {
+        "symbol": "درپاد3",
+        "volume": 1.0,
+        "price": 4600.0
+      },
+      {
+        "symbol": "غپآذر3",
+        "volume": 7.0,
+        "price": 46300.0
+      },
+      {
+        "symbol": "تنوين3",
+        "volume": 2.0,
+        "price": 3300.0
+      },
+      {
+        "symbol": "ثپهران",
+        "volume": 1724.0,
+        "price": 11460.0
+      },
+      {
+        "symbol": "قيستو",
+        "volume": 2.0,
+        "price": 50960.0
+      },
+      {
+        "symbol": "تاديكو3",
+        "volume": 18.0,
+        "price": 9810.0
+      },
+      {
+        "symbol": "خريخت3",
+        "volume": 1.0,
+        "price": 2752.0
+      },
+      {
+        "symbol": "ثنوسا",
+        "volume": 96.0,
+        "price": 12430.0
+      },
+      {
+        "symbol": "هجرت3",
+        "volume": 1.0,
+        "price": 11140.0
+      },
+      {
+        "symbol": "ولكار3",
+        "volume": 42.0,
+        "price": 10900.0
+      },
+      {
+        "symbol": "پابهمن",
+        "volume": 1.0,
+        "price": 5300.0
+      },
+      {
+        "symbol": "پخش3",
+        "volume": 118.0,
+        "price": 15740.0
+      },
+      {
+        "symbol": "بگيلان3",
+        "volume": 9.0,
+        "price": 34740.0
+      },
+      {
+        "symbol": "درازي3",
+        "volume": 15.0,
+        "price": 68680.0
+      },
+      {
+        "symbol": "زهلال3",
+        "volume": 1.0,
+        "price": 78900.0
+      },
+      {
+        "symbol": "شفا3",
+        "volume": 68.0,
+        "price": 70810.0
+      },
+      {
+        "symbol": "طمخا1043",
+        "volume": 1.0,
+        "price": 95.0
+      },
+      {
+        "symbol": "صسكو907",
+        "volume": 1.0,
+        "price": 970000.0
+      },
+      {
+        "symbol": "سدبير3",
+        "volume": 7.0,
+        "price": 44110.0
+      },
+      {
+        "symbol": "زبينا3",
+        "volume": 29.0,
+        "price": 22250.0
+      },
+      {
+        "symbol": "قشهد3",
+        "volume": 1.0,
+        "price": 3980.0
+      },
+      {
+        "symbol": "فنفت3",
+        "volume": 2.0,
+        "price": 6250.0
+      }
+    ],
     "smart_money": [],
     "legal_money": []
   },
-  "generated_at": "2026-11-29T08:27:25.191430+00:00"
+  "generated_at": "2026-11-29T10:41:05.133705+00:00"
 }
