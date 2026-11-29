@@ -36,6 +36,7 @@ jobs:
           TRADING_MODE: "DRY_RUN"
           PAPER_SYMBOLS: "فولاد,فملی,شستا,وبملت,خودرو,شپنا,شبندر,کگل,کچاد,ذوب"
           MAX_SCAN_SYMBOLS: "0"
+          MAX_DEEP_SCAN_SYMBOLS: "50"
           MIN_SIGNAL_SCORE: "60"
         run: |
           set -euo pipefail
@@ -61,6 +62,7 @@ jobs:
           TELEGRAM_ENABLED: "true"
           PAPER_SYMBOLS: "فولاد,فملی,شستا,وبملت,خودرو,شپنا,شبندر,کگل,کچاد,ذوب"
           MAX_SCAN_SYMBOLS: "0"
+          MAX_DEEP_SCAN_SYMBOLS: "50"
           MIN_SIGNAL_SCORE: "60"
           BRS_API_KEY: ${{ secrets.BRS_API_KEY }}
           BRS_API_TIMEOUT: "10"
