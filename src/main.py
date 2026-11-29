@@ -126,10 +126,10 @@ def _telegram_report(results, actions, snap, cfg, broker_status=None, broker_ord
 
     lines.append("🏛️ ورود پول حقوقی (خالص خرید حقوقی):")
     if alerts.get("legal_money"):
-        for x in sorted(alerts["legal_money"], key=lambda z: z["net_buy_volume"], reverse=True)[:10]:
+        for x in sorted(alerts["legal_money"], key=lambda z: z.get("net_buy_value_toman", 0), reverse=True)[:10]:
             ratio = x.get("buy_power_ratio")
             ratio_text = f" | قدرت خرید سرانه: {ratio:.2f}x" if ratio is not None else ""
-            lines.append(f"• {x['symbol']} | خالص خرید حقوقی: {x['net_buy_volume']:,.0f}{ratio_text}")
+            lines.append(f"• {x['symbol']} | برآورد ارزش خالص خرید حقوقی: {x.get('net_buy_value_toman', 0):,.0f} تومان | خالص حجم: {x['net_buy_volume']:,.0f}{ratio_text}")
     else:
         lines.append("• ورود خالص پول حقوقی با داده‌های موجود تأیید نشد.")
 
