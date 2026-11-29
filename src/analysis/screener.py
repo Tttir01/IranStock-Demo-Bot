@@ -68,6 +68,7 @@ def market_rows(rows):
             "real_net_buy": net_real,
             "real_buy_power_ratio": power_ratio,
             "legal_net_buy": net_legal,
+            "legal_net_buy_value_toman": net_legal * last / 10,
             "legal_buy_power_ratio": legal_power_ratio,
             "legal_money_inflow": legal_money_inflow,
             "smart_money": smart_money,
@@ -103,6 +104,7 @@ def market_alerts(rows, client):
             legal_money.append({
                 "symbol": row["symbol"],
                 "net_buy_volume": row["legal_net_buy"],
+                "net_buy_value_toman": row.get("legal_net_buy_value_toman", 0),
                 "buy_power_ratio": row.get("legal_buy_power_ratio"),
                 "change_pct": row.get("change_pct", 0),
             })
@@ -137,7 +139,7 @@ def market_alerts(rows, client):
             buy_queues.append({"symbol": row["symbol"], "volume": buy_volume, "price": buy_price or upper})
         elif at_lower and sell_volume > 0 and buy_volume <= 0:
             sell_queues.append({"symbol": row["symbol"], "volume": sell_volume, "price": sell_price or lower})
-    legal_money.sort(key=lambda x: x["net_buy_volume"], reverse=True)
+    legal_money.sort(key=lambda x: x["net_buy_value_toman"], reverse=True)
     return {
         "buy_queues": buy_queues,
         "sell_queues": sell_queues,
