@@ -64,7 +64,7 @@ def _book_side(book, side):
     if not isinstance(book, list):
         return 0.0, 0.0
     price_keys = ("pMeDem", "price", "p", "buyPrice") if side == "buy" else ("pMeOf", "price", "p", "sellPrice")
-    volume_keys = ("qTitMeDem", "zOrdMeDem", "volume", "quantity", "buyVolume") if side == "buy" else ("qTitMeOf", "zOrdMeOf", "volume", "quantity", "sellVolume")
+    volume_keys = ("zOrdMeDem", "qTitMeDem", "volume", "quantity", "buyVolume") if side == "buy" else ("zOrdMeOf", "qTitMeOf", "volume", "quantity", "sellVolume")
     for row in book:
         if not isinstance(row, dict):
             continue
