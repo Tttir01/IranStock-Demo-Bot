@@ -178,9 +178,11 @@ def main():
         rows = market_rows(client.market_watch())
         gainers = top_gainers(rows)
         volume = top_volume(rows)
+        alerts = market_alerts(rows, client)
     except Exception as exc:
         print(f"MARKET WATCH UNAVAILABLE | {exc}")
-        gainers, volume = [], []\n        alerts = {"buy_queues": [], "sell_queues": [], "smart_money": []}
+        gainers, volume = [], []
+        alerts = {"buy_queues": [], "sell_queues": [], "smart_money": []}
 
     payload = {
         "summary": {
@@ -192,7 +194,8 @@ def main():
         "actions": actions,
         "paper": snap,
         "top_gainers": gainers,
-        "top_volume": volume,\n        "market_alerts": alerts,
+        "top_volume": volume,
+        "market_alerts": alerts,
     }
     write_dashboard(payload)
 
