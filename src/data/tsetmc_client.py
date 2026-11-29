@@ -144,15 +144,15 @@ class TsetmcClient:
                 "zTotTran": fields[8],
                 "qTotTran5J": fields[9],
                 "qTotCap": fields[10],
-                "pMin": fields[11],
-                "pMax": fields[12],
+                "dayMin": fields[11],
+                "dayMax": fields[12],
                 "py": fields[13],
                 "eps": fields[14],
                 "baseVol": fields[15],
                 "flow": fields[17],
                 "cs": fields[18],
-                "pMaxAllowed": fields[19],
-                "pMinAllowed": fields[20],
+                "pMax": fields[19],
+                "pMin": fields[20],
             })
         if not rows:
             raise TsetmcError("legacy MarketWatchInit returned no valid instrument rows")
