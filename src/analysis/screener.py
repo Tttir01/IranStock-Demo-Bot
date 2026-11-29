@@ -91,6 +91,12 @@ def market_alerts(rows, client):
                 "buy_power_ratio": row["real_buy_power_ratio"],
                 "change_pct": row["change_pct"],
             })
+        last = row.get("last_toman", 0) * 10
+        upper, lower = row.get("upper_limit", 0), row.get("lower_limit", 0)
+        at_upper = upper > 0 and last >= upper * 0.999
+        at_lower = lower > 0 and last <= lower * 1.001
+        if not (at_upper or at_lower):
+            continue
         ins_code = row.get("ins_code")
         if not ins_code:
             continue
@@ -105,10 +111,6 @@ def market_alerts(rows, client):
             continue
         buy_price, buy_volume = _book_side(book, "buy")
         sell_price, sell_volume = _book_side(book, "sell")
-        last = row.get("last_toman", 0) * 10
-        upper, lower = row.get("upper_limit", 0), row.get("lower_limit", 0)
-        at_upper = upper > 0 and last >= upper * 0.999
-        at_lower = lower > 0 and last <= lower * 1.001
         if at_upper and buy_volume > 0 and sell_volume <= 0:
             buy_queues.append({"symbol": row["symbol"], "volume": buy_volume, "price": buy_price or upper})
         elif at_lower and sell_volume > 0 and buy_volume <= 0:
