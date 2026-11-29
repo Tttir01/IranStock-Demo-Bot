@@ -189,7 +189,7 @@ def main():
             print(
                 "MARKET DATA ERROR | TSETMC returned rows but none matched the symbol schema; "
                 f"rows={len(raw_watch)} | sample_keys={list(sample.keys())[:60]} | "
-                f"sample={repr(sample)[:1800} | refusing fixed 10-symbol fallback"
+                f"sample={repr(sample)[:1800]} | refusing fixed 10-symbol fallback"
             )
         gainers = top_gainers(rows)
         volume = top_volume(rows)
