@@ -34,12 +34,13 @@ jobs:
       - name: Preflight workflow configuration
         env:
           TRADING_MODE: "DRY_RUN"
-          PAPER_SYMBOLS: ""
+          PAPER_SYMBOLS: "فولاد,فملی,شستا,وبملت,خودرو,شپنا,شبندر,کگل,کچاد,ذوب"
           MAX_SCAN_SYMBOLS: "0"
           MIN_SIGNAL_SCORE: "60"
         run: |
           set -euo pipefail
           test "$TRADING_MODE" = "DRY_RUN"
+          test -n "$PAPER_SYMBOLS"
           test "$MAX_SCAN_SYMBOLS" -ge 0
           test "$MIN_SIGNAL_SCORE" -ge 50
           test "$MIN_SIGNAL_SCORE" -le 100
@@ -58,7 +59,7 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           TELEGRAM_ENABLED: "true"
-          PAPER_SYMBOLS: ""
+          PAPER_SYMBOLS: "فولاد,فملی,شستا,وبملت,خودرو,شپنا,شبندر,کگل,کچاد,ذوب"
           MAX_SCAN_SYMBOLS: "0"
           MIN_SIGNAL_SCORE: "60"
           BRS_API_KEY: ${{ secrets.BRS_API_KEY }}
