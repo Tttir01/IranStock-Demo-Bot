@@ -16,7 +16,7 @@ class Config:
     max_position_pct: float = float(os.getenv("MAX_POSITION_PCT", "0.20"))
     stop_loss_pct: float = float(os.getenv("STOP_LOSS_PCT", "0.04"))
     take_profit_pct: float = float(os.getenv("TAKE_PROFIT_PCT", "0.08"))
-    min_score: int = int(os.getenv("MIN_SIGNAL_SCORE", "80"))
+    min_score: int = int(os.getenv("MIN_SIGNAL_SCORE", "60"))
     request_timeout: int = int(os.getenv("TSETMC_TIMEOUT", "8"))
     retries: int = int(os.getenv("TSETMC_RETRIES", "1"))
     brs_api_key: str = os.getenv("BRS_API_KEY", "")
