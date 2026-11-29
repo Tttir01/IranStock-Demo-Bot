@@ -5,7 +5,7 @@ from src.data.tsetmc_client import TsetmcClient
 from src.data.brsapi_client import BrsApiProvider
 from src.data.tindex_client import TindexProvider
 from src.analysis.scanner import scan_symbols
-from src.analysis.screener import market_rows, top_gainers, top_volume, market_alerts, market_watch_symbols
+from src.analysis.screener import market_rows, top_gainers, top_volume, market_alerts, market_watch_symbols, market_scan_candidates
 from src.dashboard.generate import write_dashboard
 from src.trading.paper_account import PaperAccount
 from src.trading.risk_manager import position_size, exit_reason
@@ -81,7 +81,7 @@ def _agah_dry_run(results, actions, snap, cfg):
         )
     return broker.account_status(), orders
 
-def _telegram_report(results, actions, snap, cfg, broker_status=None, broker_orders=None, alerts=None):
+def _telegram_report(results, actions, snap, cfg, broker_status=None, broker_orders=None, alerts=None, market_universe_count=0, prescreen_count=0):
     usable = [x for x in results if x.get("price", 0) > 0]
     ranked = sorted(
         usable,
@@ -92,7 +92,9 @@ def _telegram_report(results, actions, snap, cfg, broker_status=None, broker_ord
     lines = [
         "📊 ربات حرفه‌ای دمو بورس ایران",
         "━━━━━━━━━━━━━━━━━━",
-        f"🔎 تعداد نمادهای بررسی‌شده: {len(results)}",
+        f"🌐 نمادهای دریافت‌شده از دیده‌بان: {market_universe_count:,}",
+        f"🧮 نمادهای غربال‌شده با داده لحظه‌ای: {prescreen_count:,}",
+        f"🔬 تحلیل عمیق تکنیکال/فاندامنتال: {len(results):,} نماد",
         f"💰 سرمایه/ارزش پرتفوی: {snap['equity']:,.0f} تومان",
         f"📉 افت سرمایه: {snap['max_drawdown_pct']:.2f}٪",
         "",
@@ -176,13 +178,25 @@ def main():
     tindex = TindexProvider(cfg.tindex_api_key, cfg.tindex_api_timeout)
     account = PaperAccount.load(initial_cash=cfg.initial_cash)
 
+    market_universe_count = 0
+    prescreen_count = 0
+    market_symbols = []
     try:
         raw_watch = client.market_watch()
         rows = market_rows(raw_watch)
         market_symbols = market_watch_symbols(raw_watch)
+        market_universe_count = len(market_symbols)
+        prescreen_count = len(rows)
         if market_symbols:
-            symbols_to_scan = market_symbols
-            print(f"MARKET UNIVERSE | source=TSETMC market watch | symbols={len(symbols_to_scan)}")
+            symbols_to_scan = market_scan_candidates(rows, cfg.max_deep_scan_symbols)
+            print(
+                f"MARKET PRE-SCREEN | source=TSETMC market watch | "
+                f"universe={market_universe_count} | usable_rows={prescreen_count}"
+            )
+            print(
+                f"DEEP SCAN SELECTION | selected={len(symbols_to_scan)} | "
+                f"limit={cfg.max_deep_scan_symbols} | mix=liquidity,movers,real_flow,legal_flow"
+            )
         else:
             symbols_to_scan = []
             sample = raw_watch[0] if raw_watch and isinstance(raw_watch[0], dict) else {}
@@ -199,6 +213,9 @@ def main():
         rows, gainers, volume = [], [], []
         alerts = {"buy_queues": [], "sell_queues": [], "smart_money": [], "legal_money": []}
         symbols_to_scan = []
+        market_universe_count = 0
+        prescreen_count = 0
+        market_symbols = []
 
     if cfg.max_symbols > 0:
         symbols_to_scan = symbols_to_scan[:cfg.max_symbols]
@@ -217,6 +234,9 @@ def main():
     payload = {
         "summary": {
             "symbols": list(symbols_to_scan),
+            "market_universe": market_universe_count,
+            "prescreened": prescreen_count,
+            "deep_scanned": len(results),
             "scanned": len(results),
             "provider": "MULTI",
         },
@@ -236,12 +256,15 @@ def main():
     )
 
     if cfg.telegram_enabled:
-        if not symbols_to_scan:
+        if not market_symbols:
             send_message(
-                "⚠️ اسکن بازار انجام نشد\n"
-                "فهرست نمادهای TSETMC دریافت نشد و برای جلوگیری از گزارش گمراه‌کننده، "
-                "فهرست ثابت ۱۰ نمادی به‌عنوان کل بازار استفاده نشد.\n"
-                "لطفاً منبع داده بازار بررسی شود."
+                "⚠️ دریافت فهرست نمادهای بازار ناموفق بود\n"
+                "فهرست نمادهای TSETMC دریافت/استخراج نشد؛ هیچ فهرست ثابت جایگزین نشده است."
+            )
+        elif not symbols_to_scan:
+            send_message(
+                f"⚠️ غربال اولیه بازار انجام شد اما نماد واجد شرایطی برای تحلیل عمیق پیدا نشد.\n"
+                f"نمادهای دیده‌بان: {market_universe_count} | ردیف‌های دارای داده: {prescreen_count}"
             )
         elif valid_count == 0:
             send_message(
@@ -250,7 +273,10 @@ def main():
                 "برای هیچ نمادی تاریخچه قیمت معتبر دریافت نشد؛ هیچ سیگنال معاملاتی صادر نشده است."
             )
         else:
-            send_message(_telegram_report(results, actions, snap, cfg, broker_status, broker_orders, alerts))
+            send_message(_telegram_report(
+                results, actions, snap, cfg, broker_status, broker_orders, alerts,
+                market_universe_count, prescreen_count
+            ))
 
 
 if __name__ == "__main__":
