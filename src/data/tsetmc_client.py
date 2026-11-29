@@ -120,17 +120,77 @@ class TsetmcClient:
             })
         return rows
 
+    @staticmethod
+    def parse_legacy_market_watch(text):
+        """Parse the legacy MarketWatchInit snapshot into normalized TSETMC rows."""
+        parts = (text or "").split("@")
+        if len(parts) < 3:
+            raise TsetmcError(
+                f"legacy MarketWatchInit response has {len(parts)} sections; expected at least 3"
+            )
+        rows = []
+        for raw in parts[2].split(";"):
+            fields = [value.strip() for value in raw.split(",")]
+            if len(fields) < 26 or not fields[0].isdigit() or not fields[2]:
+                continue
+            rows.append({
+                "insCode": fields[0],
+                "lVal18AFC": fields[2],
+                "lVal30": fields[3],
+                "hEven": fields[4],
+                "pf": fields[5],
+                "pc": fields[6],
+                "pl": fields[7],
+                "zTotTran": fields[8],
+                "qTotTran5J": fields[9],
+                "qTotCap": fields[10],
+                "pMin": fields[11],
+                "pMax": fields[12],
+                "py": fields[13],
+                "eps": fields[14],
+                "baseVol": fields[15],
+                "flow": fields[17],
+                "cs": fields[18],
+                "pMaxAllowed": fields[19],
+                "pMinAllowed": fields[20],
+            })
+        if not rows:
+            raise TsetmcError("legacy MarketWatchInit returned no valid instrument rows")
+        return rows
+
     def market_watch(self):
-        return self._unwrap(
-            self._get(
-                "/ClosingPrice/GetMarketWatch?market=0"
-                "&paperTypes[0]=1&paperTypes[1]=2&paperTypes[2]=3"
-                "&paperTypes[3]=4&paperTypes[4]=5&paperTypes[5]=6"
-                "&paperTypes[6]=7&paperTypes[7]=8&paperTypes[8]=9"
-                "&withBestLimits=false&hEven=0&RefID=0"
-            ),
-            "marketwatch",
-        )
+        primary_error = None
+        try:
+            rows = self._unwrap(
+                self._get(
+                    "/ClosingPrice/GetMarketWatch?market=0"
+                    "&industrialGroup="
+                    "&paperTypes[0]=1&paperTypes[1]=2&paperTypes[2]=3"
+                    "&paperTypes[3]=4&paperTypes[4]=5&paperTypes[5]=6"
+                    "&paperTypes[6]=7&paperTypes[7]=8&paperTypes[8]=9"
+                    "&showTraded=false&withBestLimits=false&hEven=0&RefID=0"
+                ),
+                "marketwatch",
+            )
+            if rows:
+                print(f"TSETMC MARKET WATCH | source=CDN API | rows={len(rows)}")
+                return rows
+            primary_error = "CDN GetMarketWatch returned an empty marketwatch list"
+            print(f"TSETMC MARKET WATCH EMPTY | {primary_error}; trying legacy snapshot")
+        except TsetmcError as exc:
+            primary_error = str(exc)
+            print(f"TSETMC MARKET WATCH API ERROR | {primary_error}; trying legacy snapshot")
+
+        try:
+            text = self._legacy_get("/MarketWatchInit.aspx?h=0&r=0")
+            rows = self.parse_legacy_market_watch(text)
+            print(f"TSETMC MARKET WATCH | source=legacy MarketWatchInit | rows={len(rows)}")
+            return rows
+        except TsetmcError as legacy_exc:
+            raise TsetmcError(
+                f"market watch unavailable from both sources; CDN={primary_error}; "
+                f"legacy={legacy_exc}"
+            ) from legacy_exc
 
     def instrument_info(self, ins_code):
         return self._unwrap(
