@@ -5,7 +5,7 @@ from src.data.tsetmc_client import TsetmcClient
 from src.data.brsapi_client import BrsApiProvider
 from src.data.tindex_client import TindexProvider
 from src.analysis.scanner import scan_symbols
-from src.analysis.screener import market_rows, top_gainers, top_volume, market_alerts
+from src.analysis.screener import market_rows, top_gainers, top_volume, market_alerts, market_watch_symbols
 from src.dashboard.generate import write_dashboard
 from src.trading.paper_account import PaperAccount
 from src.trading.risk_manager import position_size, exit_reason
@@ -167,26 +167,37 @@ def main():
     tindex = TindexProvider(cfg.tindex_api_key, cfg.tindex_api_timeout)
     account = PaperAccount.load(initial_cash=cfg.initial_cash)
 
-    results = scan_symbols(cfg.symbols, client, brs, tindex, cfg)
+    try:
+        raw_watch = client.market_watch()
+        rows = market_rows(raw_watch)
+        market_symbols = market_watch_symbols(raw_watch)
+        if market_symbols:
+            symbols_to_scan = market_symbols
+            print(f"MARKET UNIVERSE | source=TSETMC market watch | symbols={len(symbols_to_scan)}")
+        else:
+            symbols_to_scan = list(cfg.symbols)
+            print("MARKET UNIVERSE FALLBACK | market watch contained no usable symbols")
+        gainers = top_gainers(rows)
+        volume = top_volume(rows)
+        alerts = market_alerts(rows, client)
+    except Exception as exc:
+        print(f"MARKET WATCH UNAVAILABLE | {exc}")
+        rows, gainers, volume = [], [], []
+        alerts = {"buy_queues": [], "sell_queues": [], "smart_money": []}
+        symbols_to_scan = list(cfg.symbols)
+
+    if cfg.max_symbols > 0:
+        symbols_to_scan = symbols_to_scan[:cfg.max_symbols]
+    results = scan_symbols(symbols_to_scan, client, brs, tindex, cfg)
     actions, prices = _paper_actions(results, account, cfg)
     snap = account.snapshot(prices)
     account.save()
     broker_status, broker_orders = _agah_dry_run(results, actions, snap, cfg)
     print(f"BROKER | {broker_status}")
 
-    try:
-        rows = market_rows(client.market_watch())
-        gainers = top_gainers(rows)
-        volume = top_volume(rows)
-        alerts = market_alerts(rows, client)
-    except Exception as exc:
-        print(f"MARKET WATCH UNAVAILABLE | {exc}")
-        gainers, volume = [], []
-        alerts = {"buy_queues": [], "sell_queues": [], "smart_money": []}
-
     payload = {
         "summary": {
-            "symbols": list(cfg.symbols)[: cfg.max_symbols],
+            "symbols": list(symbols_to_scan),
             "scanned": len(results),
             "provider": "MULTI",
         },
