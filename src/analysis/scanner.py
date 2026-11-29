@@ -119,6 +119,7 @@ def analyze_symbol(symbol_name, client, brs, tindex, cfg):
             "history_points": len(closes),
         }
     except Exception as exc:
+        print(f"SCAN DATA ERROR | {symbol_name} | {type(exc).__name__}: {exc!r}")
         return {
             "symbol": symbol_name,
             "requested_symbol": symbol_name,
@@ -133,7 +134,7 @@ def analyze_symbol(symbol_name, client, brs, tindex, cfg):
             "flow": {"real_buy_ratio": None},
             "codal_filings": 0,
             "history_points": 0,
-            "error": str(exc),
+            "error": f"{type(exc).__name__}: {exc!r}",
         }
 
 
