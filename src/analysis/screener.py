@@ -15,7 +15,8 @@ def _num(row, *keys):
 def market_rows(rows):
     result = []
     for r in rows:
-        symbol = r.get("lVal18AFC") or r.get("lval18afc") or r.get("symbol") or ""
+        symbol = (r.get("lVal18AFC") or r.get("lva") or r.get("lval18afc") or
+                  r.get("symbol") or r.get("shortName") or "")
         if not symbol:
             continue
         last = _num(r, "pl", "pDrCotVal", "last")
@@ -23,8 +24,8 @@ def market_rows(rows):
         yesterday = _num(r, "py", "priceYesterday", "yesterday")
         volume = _num(r, "qTotTran5J", "volume", "zTotTran")
         value = _num(r, "qTotCap", "value")
-        upper = _num(r, "pMax", "maxPrice", "priceMax")
-        lower = _num(r, "pMin", "minPrice", "priceMin")
+        upper = _num(r, "pMax", "maxPrice", "priceMax", "tmax", "upper_limit")
+        lower = _num(r, "pMin", "minPrice", "priceMin", "tmin", "lower_limit")
         buy_i = _num(r, "buy_I_Volume", "Buy_I_Volume")
         sell_i = _num(r, "sell_I_Volume", "Sell_I_Volume")
         buy_n = _num(r, "buy_N_Volume", "Buy_N_Volume")
@@ -54,7 +55,7 @@ def market_rows(rows):
             "change_pct": pct,
             "volume": volume,
             "value_toman": value / 10,
-            "ins_code": str(r.get("insCode") or r.get("inscode") or ""),
+            "ins_code": str(r.get("insCode") or r.get("inscode") or r.get("ins_code") or ""),
             "upper_limit": upper,
             "lower_limit": lower,
             "real_buy_volume": buy_i,
@@ -163,9 +164,9 @@ def market_watch_symbols(raw_rows):
     for row in raw_rows or []:
         if not isinstance(row, dict):
             continue
-        symbol = (row.get("lVal18AFC") or row.get("lval18afc") or
+        symbol = (row.get("lVal18AFC") or row.get("lva") or row.get("lval18afc") or
                   row.get("symbol") or row.get("shortName") or "").strip()
-        ins_code = row.get("insCode") or row.get("inscode")
+        ins_code = row.get("insCode") or row.get("inscode") or row.get("ins_code")
         if not symbol or not ins_code:
             continue
         key = symbol.replace("\u200c", "").replace(" ", "").casefold()
