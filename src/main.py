@@ -185,7 +185,12 @@ def main():
             print(f"MARKET UNIVERSE | source=TSETMC market watch | symbols={len(symbols_to_scan)}")
         else:
             symbols_to_scan = []
-            print("MARKET DATA ERROR | TSETMC market watch returned zero usable instruments; refusing fixed 10-symbol fallback")
+            sample = raw_watch[0] if raw_watch and isinstance(raw_watch[0], dict) else {}
+            print(
+                "MARKET DATA ERROR | TSETMC returned rows but none matched the symbol schema; "
+                f"rows={len(raw_watch)} | sample_keys={list(sample.keys())[:60]} | "
+                f"sample={repr(sample)[:1800} | refusing fixed 10-symbol fallback"
+            )
         gainers = top_gainers(rows)
         volume = top_volume(rows)
         alerts = market_alerts(rows, client)
