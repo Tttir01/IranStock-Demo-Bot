@@ -124,3 +124,23 @@ def top_gainers(rows, n=10):
 
 def top_volume(rows, n=10):
     return sorted(rows, key=lambda x: x["volume"], reverse=True)[:n]
+
+
+def market_watch_symbols(raw_rows):
+    """Return every uniquely named, currently listed instrument in market watch."""
+    symbols = []
+    seen = set()
+    for row in raw_rows or []:
+        if not isinstance(row, dict):
+            continue
+        symbol = (row.get("lVal18AFC") or row.get("lval18afc") or
+                  row.get("symbol") or row.get("shortName") or "").strip()
+        ins_code = row.get("insCode") or row.get("inscode")
+        if not symbol or not ins_code:
+            continue
+        key = symbol.replace("\u200c", "").replace(" ", "").casefold()
+        if key in seen:
+            continue
+        seen.add(key)
+        symbols.append(symbol)
+    return symbols
