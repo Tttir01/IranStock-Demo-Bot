@@ -77,8 +77,24 @@ class TsetmcClient:
 
     def _unwrap(self, payload, key):
         if not isinstance(payload, dict):
-            raise TsetmcError("Unexpected TSETMC response")
-        return payload.get(key, [])
+            raise TsetmcError(f"Unexpected TSETMC response type: {type(payload).__name__}")
+        if key in payload:
+            value = payload[key]
+        else:
+            normalized = {str(k).casefold(): k for k in payload}
+            actual = normalized.get(key.casefold())
+            if actual is None:
+                raise TsetmcError(
+                    f"TSETMC response missing '{key}'; returned keys={list(payload.keys())[:20]}"
+                )
+            value = payload[actual]
+        if value is None:
+            return []
+        if not isinstance(value, list):
+            raise TsetmcError(
+                f"TSETMC '{key}' payload is {type(value).__name__}, not a list"
+            )
+        return value
 
     def search(self, query):
         return self._unwrap(
