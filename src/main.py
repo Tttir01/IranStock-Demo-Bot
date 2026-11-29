@@ -184,8 +184,8 @@ def main():
             symbols_to_scan = market_symbols
             print(f"MARKET UNIVERSE | source=TSETMC market watch | symbols={len(symbols_to_scan)}")
         else:
-            symbols_to_scan = list(cfg.symbols)
-            print("MARKET UNIVERSE FALLBACK | market watch contained no usable symbols")
+            symbols_to_scan = []
+            print("MARKET DATA ERROR | TSETMC market watch returned zero usable instruments; refusing fixed 10-symbol fallback")
         gainers = top_gainers(rows)
         volume = top_volume(rows)
         alerts = market_alerts(rows, client)
@@ -193,11 +193,16 @@ def main():
         print(f"MARKET WATCH UNAVAILABLE | {exc}")
         rows, gainers, volume = [], [], []
         alerts = {"buy_queues": [], "sell_queues": [], "smart_money": [], "legal_money": []}
-        symbols_to_scan = list(cfg.symbols)
+        symbols_to_scan = []
 
     if cfg.max_symbols > 0:
         symbols_to_scan = symbols_to_scan[:cfg.max_symbols]
-    results = scan_symbols(symbols_to_scan, client, brs, tindex, cfg)
+    results = scan_symbols(symbols_to_scan, client, brs, tindex, cfg) if symbols_to_scan else []
+    valid_count = sum(1 for item in results if item.get("price", 0) > 0)
+    if not symbols_to_scan:
+        print("SCAN ABORTED | no verified market universe; no fallback symbols will be presented as a full-market scan")
+    elif valid_count == 0:
+        print("SCAN DATA ERROR | every instrument failed to return valid price history")
     actions, prices = _paper_actions(results, account, cfg)
     snap = account.snapshot(prices)
     account.save()
@@ -226,7 +231,21 @@ def main():
     )
 
     if cfg.telegram_enabled:
-        send_message(_telegram_report(results, actions, snap, cfg, broker_status, broker_orders, alerts))
+        if not symbols_to_scan:
+            send_message(
+                "⚠️ اسکن بازار انجام نشد\n"
+                "فهرست نمادهای TSETMC دریافت نشد و برای جلوگیری از گزارش گمراه‌کننده، "
+                "فهرست ثابت ۱۰ نمادی به‌عنوان کل بازار استفاده نشد.\n"
+                "لطفاً منبع داده بازار بررسی شود."
+            )
+        elif valid_count == 0:
+            send_message(
+                f"⚠️ دریافت داده معتبر ناموفق بود\n"
+                f"تعداد نمادهای دریافت‌شده از دیده‌بان: {len(symbols_to_scan)}\n"
+                "برای هیچ نمادی تاریخچه قیمت معتبر دریافت نشد؛ هیچ سیگنال معاملاتی صادر نشده است."
+            )
+        else:
+            send_message(_telegram_report(results, actions, snap, cfg, broker_status, broker_orders, alerts))
 
 
 if __name__ == "__main__":
