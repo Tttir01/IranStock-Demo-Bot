@@ -856,41 +856,6 @@
         "price": 871750.0
       },
       {
-        "symbol": "طتاص1008",
-        "volume": 1.0,
-        "price": 7450.0
-      },
-      {
-        "symbol": "سشرق3",
-        "volume": 51.0,
-        "price": 33870.0
-      },
-      {
-        "symbol": "بامداد",
-        "volume": 1.0,
-        "price": 220000.0
-      },
-      {
-        "symbol": "كفرا3",
-        "volume": 71.0,
-        "price": 7050.0
-      },
-      {
-        "symbol": "طمخا9024",
-        "volume": 1.0,
-        "price": 2.0
-      },
-      {
-        "symbol": "طستا9055",
-        "volume": 127.0,
-        "price": 1.0
-      },
-      {
-        "symbol": "طذوب9033",
-        "volume": 3.0,
-        "price": 1.0
-      },
-      {
         "symbol": "طجار9017",
         "volume": 1.0,
         "price": 1.0
@@ -936,6 +901,41 @@
         "price": 20690.0
       },
       {
+        "symbol": "طتاص1008",
+        "volume": 1.0,
+        "price": 7450.0
+      },
+      {
+        "symbol": "سشرق3",
+        "volume": 51.0,
+        "price": 33870.0
+      },
+      {
+        "symbol": "بامداد",
+        "volume": 1.0,
+        "price": 220000.0
+      },
+      {
+        "symbol": "كفرا3",
+        "volume": 71.0,
+        "price": 7050.0
+      },
+      {
+        "symbol": "طمخا9024",
+        "volume": 1.0,
+        "price": 2.0
+      },
+      {
+        "symbol": "طستا9055",
+        "volume": 127.0,
+        "price": 1.0
+      },
+      {
+        "symbol": "طذوب9033",
+        "volume": 3.0,
+        "price": 1.0
+      },
+      {
         "symbol": "اراد1712",
         "volume": 1.0,
         "price": 935000.0
@@ -966,21 +966,6 @@
         "price": 26000.0
       },
       {
-        "symbol": "مي ه 13",
-        "volume": 1.0,
-        "price": 5850.0
-      },
-      {
-        "symbol": "پا ر 3",
-        "volume": 1.0,
-        "price": 6000.0
-      },
-      {
-        "symbol": "طبان9003",
-        "volume": 1.0,
-        "price": 80.0
-      },
-      {
         "symbol": "طملت9040",
         "volume": 35.0,
         "price": 1.0
@@ -996,24 +981,19 @@
         "price": 25450.0
       },
       {
-        "symbol": "ولغدر3",
-        "volume": 3.0,
-        "price": 5810.0
+        "symbol": "مي ه 13",
+        "volume": 1.0,
+        "price": 5850.0
       },
       {
-        "symbol": "شپاكسا3",
-        "volume": 7.0,
-        "price": 3120.0
+        "symbol": "پا ر 3",
+        "volume": 1.0,
+        "price": 6000.0
       },
       {
-        "symbol": "ضذوب9041",
-        "volume": 53.0,
-        "price": 1.0
-      },
-      {
-        "symbol": "ضدزاگرس906",
-        "volume": 2.0,
-        "price": 15500.0
+        "symbol": "طبان9003",
+        "volume": 1.0,
+        "price": 80.0
       },
       {
         "symbol": "ضملت9048",
@@ -1044,10 +1024,30 @@
         "symbol": "ساذري",
         "volume": 1.0,
         "price": 45990.0
+      },
+      {
+        "symbol": "ولغدر3",
+        "volume": 3.0,
+        "price": 5810.0
+      },
+      {
+        "symbol": "شپاكسا3",
+        "volume": 7.0,
+        "price": 3120.0
+      },
+      {
+        "symbol": "ضذوب9041",
+        "volume": 53.0,
+        "price": 1.0
+      },
+      {
+        "symbol": "ضدزاگرس906",
+        "volume": 2.0,
+        "price": 15500.0
       }
     ],
     "smart_money": [],
     "legal_money": []
   },
-  "generated_at": "2026-12-04T18:24:09.699715+00:00"
+  "generated_at": "2026-12-05T01:19:25.105786+00:00"
 }
